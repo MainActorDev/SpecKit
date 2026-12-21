@@ -1,0 +1,11 @@
+scenario: concurrent effects run together; feedback applies in completion order
+send start concurrent A
+started concurrent:A
+send start concurrent B
+started concurrent:B
+open concurrent:B
+expect log concurrent:B
+open concurrent:A
+idle
+expect log concurrent:B concurrent:A
+expect journal scheduled(concurrent:A) started(concurrent:A) scheduled(concurrent:B) started(concurrent:B) completed(concurrent:B) completed(concurrent:A)

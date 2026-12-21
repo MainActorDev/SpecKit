@@ -1,0 +1,10 @@
+scenario: dropIfRunning drops a submission while the key is running
+send start dropIfRunning A
+started dropIfRunning:A
+send start dropIfRunning B
+expect journal scheduled(dropIfRunning:A) started(dropIfRunning:A) scheduled(dropIfRunning:B) dropped(dropIfRunning:B,alreadyRunning)
+open dropIfRunning:A
+idle
+expect log dropIfRunning:A
+expect starts dropIfRunning:A
+expect journal scheduled(dropIfRunning:A) started(dropIfRunning:A) scheduled(dropIfRunning:B) dropped(dropIfRunning:B,alreadyRunning) completed(dropIfRunning:A)

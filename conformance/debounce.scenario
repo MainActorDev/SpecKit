@@ -1,0 +1,12 @@
+scenario: debounce runs only the last submission, after the delay
+send start debounced A
+sleepers 1
+send start debounced B
+sleepers 1
+advance 0.3
+started debounced:B
+open debounced:B
+idle
+expect log debounced:B
+expect starts debounced:B
+expect journal scheduled(debounced:A) scheduled(debounced:B) started(debounced:B) completed(debounced:B)

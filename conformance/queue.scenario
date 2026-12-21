@@ -1,0 +1,12 @@
+scenario: queue runs one effect per key at a time, in order
+send start queued A
+started queued:A
+send start queued B
+expect starts queued:A
+open queued:A
+started queued:B
+expect log queued:A
+open queued:B
+idle
+expect log queued:A queued:B
+expect journal scheduled(queued:A) started(queued:A) scheduled(queued:B) completed(queued:A) started(queued:B) completed(queued:B)

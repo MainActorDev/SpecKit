@@ -1,0 +1,11 @@
+scenario: restartable cancels the running effect; its late feedback is discarded
+send start restartable A
+started restartable:A
+send start restartable B
+started restartable:B
+open restartable:A
+expect journal scheduled(restartable:A) started(restartable:A) scheduled(restartable:B) started(restartable:B) cancelled(restartable:A)
+open restartable:B
+idle
+expect log restartable:B
+expect journal scheduled(restartable:A) started(restartable:A) scheduled(restartable:B) started(restartable:B) cancelled(restartable:A) completed(restartable:B)
