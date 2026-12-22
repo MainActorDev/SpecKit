@@ -1,0 +1,11 @@
+scenario: latest runs every submission but applies only the newest feedback
+send start latest A
+started latest:A
+send start latest B
+started latest:B
+open latest:A
+expect journal scheduled(latest:A) started(latest:A) scheduled(latest:B) started(latest:B) dropped(latest:A,supersededByLatest)
+open latest:B
+idle
+expect log latest:B
+expect journal scheduled(latest:A) started(latest:A) scheduled(latest:B) started(latest:B) dropped(latest:A,supersededByLatest) completed(latest:B)

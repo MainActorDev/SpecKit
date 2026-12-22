@@ -1,0 +1,12 @@
+scenario: stale feedback is dropped or accepted by the effect's stale strategy
+send start staleDrop A
+started staleDrop:A
+send start staleAccept B
+started staleAccept:B
+send increment
+open staleDrop:A
+expect journal scheduled(staleDrop:A) started(staleDrop:A) scheduled(staleAccept:B) started(staleAccept:B) dropped(staleDrop:A,staleEpoch)
+open staleAccept:B
+idle
+expect log staleAccept:B
+expect journal scheduled(staleDrop:A) started(staleDrop:A) scheduled(staleAccept:B) started(staleAccept:B) dropped(staleDrop:A,staleEpoch) completed(staleAccept:B)

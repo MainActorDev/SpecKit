@@ -1,0 +1,10 @@
+scenario: debounce does not fire before the delay
+send start debounced A
+sleepers 1
+advance 0.2
+expect starts
+advance 0.1
+started debounced:A
+open debounced:A
+idle
+expect log debounced:A

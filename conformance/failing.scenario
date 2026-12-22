@@ -1,0 +1,6 @@
+scenario: an effect error is journaled and mapped to an intent
+send start failing X
+idle
+expect log failed:X
+expect starts
+expect journal scheduled(failing:X) started(failing:X) failed(failing:X)
